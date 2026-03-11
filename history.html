@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>History</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #0a0f1f, #01040a);
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-size: 36px;
+            text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px #00eaff;
+        }
+
+        th, td {
+            padding: 14px;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        th {
+            background: rgba(0, 255, 255, 0.2);
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+            font-size: 20px;
+        }
+
+        tr:hover {
+            background: rgba(0, 255, 255, 0.1);
+            transition: 0.3s ease-in-out;
+        }
+
+        .no-data {
+            font-size: 22px;
+            margin-top: 40px;
+            opacity: 0.7;
+            text-shadow: 0 0 5px #ff4dfc;
+        }
+
+        a.back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            border-radius: 8px;
+            background: transparent;
+            border: 2px solid #00eaff;
+            color: #00eaff;
+            text-decoration: none;
+            font-size: 18px;
+            box-shadow: 0 0 10px #00eaff;
+            transition: 0.3s;
+        }
+
+        a.back-btn:hover {
+            background: #00eaff;
+            color: #000;
+            box-shadow: 0 0 20px #00eaff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Translation History</h1>
+
+    <div class="container">
+        {% if history and history|length > 0 %}
+        <table>
+            <tr>
+                <th>Detected Word</th>
+                <th>Accuracy (%)</th>
+                <th>Time</th>
+            </tr>
+
+            {% for item in history %}
+            <tr>
+                <td>{{ item.text }}</td>
+                <td>{{ item.accuracy }}</td>
+                <td>{{ item.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p class="no-data">No history found yet...</p>
+        {% endif %}
+
+        <a href="/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

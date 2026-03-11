@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Sign Language Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Orbitron', sans-serif; 
+        }
+
+        /* Futuristic Black Background */
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            overflow: hidden;
+        }
+
+        /* Animated Tech Grid */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveGrid 8s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+
+        /* Floating Neon Dots */
+        .dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 0, 255, 0.8);
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0.8; }
+            100% { transform: translateY(-900px); opacity: 0; }
+        }
+
+        /* Glassmorphic Neon Register Card */
+        .register-card {
+            position: relative;
+            z-index: 5;
+            width: 420px;
+            padding: 50px 40px;
+            background: rgba(5, 5, 15, 0.7);
+            border: 2px solid rgba(255, 0, 255, 0.4);
+            border-radius: 22px;
+            backdrop-filter: blur(12px);
+            box-shadow:
+                0 0 20px rgba(255, 0, 255, 0.4),
+                0 0 40px rgba(0,255,255,0.3),
+                inset 0 0 20px rgba(0,255,255,0.15);
+        }
+
+        h2 {
+            color: #ff00ff;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 35px;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #00eaff;
+        }
+
+        /* Floating Input Labels */
+        .input-group {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,0,255,0.3);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder { color: transparent; }
+
+        label {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            color: #aaa;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #00eaff;
+            box-shadow: 0 0 15px #00eaff;
+        }
+
+        input:focus + label,
+        input:not(:placeholder-shown) + label {
+            top: -12px;
+            font-size: 13px;
+            color: #ff00ff;
+        }
+
+        /* Cyberpunk Register Button */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #ff00ff, #00eaff);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff00ff, 0 0 40px #00eaff;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00eaff, 0 0 60px #ff00ff;
+        }
+
+        p {
+            margin-top: 20px;
+            color: #fff;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        a {
+            color: #00eaff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #ff00ff;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="dots" id="dots"></div>
+
+<div class="register-card">
+    <h2>Create Account</h2>
+
+    <form method="POST">
+        <div class="input-group">
+            <input type="text" name="username" placeholder=" " required>
+            <label>Username</label>
+        </div>
+
+        <div class="input-group">
+            <input type="email" name="email" placeholder=" " required>
+            <label>Email</label>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder=" " required>
+            <label>Password</label>
+        </div>
+
+        <button type="submit" class="btn">REGISTER</button>
+    </form>
+
+    <p>Already have an account? <a href="/login">Login Here</a></p>
+</div>
+
+<script>
+    const dotsContainer = document.getElementById('dots');
+
+    function createDot() {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+
+        dot.style.left = Math.random() * window.innerWidth + "px";
+        dot.style.top = window.innerHeight + "px";
+        dot.style.animationDuration = (Math.random() * 4 + 4) + "s";
+        dot.style.width = dot.style.height = Math.random() * 4 + 2 + "px";
+
+        dotsContainer.appendChild(dot);
+
+        setTimeout(() => dot.remove(), 7000);
+    }
+
+    setInterval(createDot, 120);
+</script>
+
+</body>
+</html>
